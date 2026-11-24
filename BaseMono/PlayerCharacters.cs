@@ -48,6 +48,6 @@ public abstract class Character : Combatant
 
     //Abilities
     public abstract void useSkillOne(Combatant target, Random rng, TurnManager turnManager);
-    public abstract void useSkillTwo(IReadOnlyList<Combatant> targets, Random rng, TurnManager turnManager);
+    public abstract void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target,Random rng, TurnManager turnManager);
 
 }

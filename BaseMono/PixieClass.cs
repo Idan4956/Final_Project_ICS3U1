@@ -13,6 +13,8 @@ public class pixie : EnemyCharacter
         maxMana = 4;
         currentMana = 0;
         classType = "pixie";
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = rng.Next(0, 5);
@@ -41,6 +43,8 @@ public class pixie : EnemyCharacter
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+        
+        damageDone = 0;
     }
     public override int attackSelector(Random rng)
     {

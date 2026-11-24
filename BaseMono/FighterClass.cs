@@ -12,6 +12,8 @@ public class fighter : Character
         maxMana = 4;
         currentMana = 0;
         classType = "fighter";
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = 3;
@@ -26,6 +28,8 @@ public class fighter : Character
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+        
+        damageDone = 0;
     }
 
     //Abilities
@@ -37,7 +41,7 @@ public class fighter : Character
                 currentMana --;
 
                 double staticDamage = 5 * (1 + (strength * 0.05));
-                double rolledDamage = staticDamage *(1 + (rng.Next(7,14) / 10.0));
+                double rolledDamage = staticDamage *(rng.Next(7,14) / 10.0);
 
                 if (target.currentHealth > rolledDamage)
                 {
@@ -54,7 +58,7 @@ public class fighter : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target, Random rng, TurnManager turnManager)
         {
             if (targets == null || targets.Count == 0)
             {
@@ -66,31 +70,23 @@ public class fighter : Character
             {
                 currentMana -= 2;
 
-                for (int targetIndex = 0; targetIndex < targets.Count; targetIndex++)
+                for (int hit = 0; hit < 2; hit++)
                 {
-                    Combatant target = targets[targetIndex];
-
-                    for (int hit = 0; hit < 2; hit++)
-                    {
-                        double staticDamage = 6 * (1 + (strength * 0.04));
-                        double rolledDamage = staticDamage * (1 + (rng.Next(7, 14) / 10.0));
-                        if (target.currentHealth - rolledDamage >= 0.0)
-                            target.currentHealth -= rolledDamage;
-                        else
-                            target.currentHealth = 0;
-                        
-                    }
+                    double staticDamage = 6 * (1 + (strength * 0.04));
+                    double rolledDamage = staticDamage * (rng.Next(7, 14) / 10.0);
+                    if (target.currentHealth - rolledDamage >= 0.0)
+                        target.currentHealth -= rolledDamage;
+                    else
+                        target.currentHealth = 0;
                 }
-                
+            
                 ability2CoolDown = 3;
 
                 turnManager.isTurnDone = true;
                 turnManager.advanceTurn();
 
+                ability2CoolDown--;
             }
-
-            ability2CoolDown--;
-
         }
 
 }

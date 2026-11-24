@@ -346,11 +346,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj",
+      "projectUniqueName": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj",
       "projectName": "BaseMono",
-      "projectPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj",
+      "projectPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj",
       "packagesPath": "C:\\Users\\idans\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\obj\\",
+      "outputPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\idans\\AppData\\Roaming\\NuGet\\NuGet.Config"

@@ -12,6 +12,8 @@ public class ranger : Character
         maxMana = 4;
         currentMana = 0;
         classType = "ranger";
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = 0;
@@ -27,6 +29,8 @@ public class ranger : Character
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+        
+        damageDone = 0;
     }
 
     //Abilities
@@ -38,7 +42,7 @@ public class ranger : Character
                 currentMana--;
 
                 double staticDamage = 5 * (1 + (dexterity * 0.05));
-                double rolledDamage = staticDamage *(1 + (rng.Next(7,14) / 10.0));
+                double rolledDamage = staticDamage *(rng.Next(7,14) / 10.0);
                 
                 
 
@@ -62,7 +66,7 @@ public class ranger : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target, Random rng, TurnManager turnManager)
         {
             if (targets == null || targets.Count == 0)
             {
@@ -75,15 +79,15 @@ public class ranger : Character
                 currentMana -= 2;
                 for(int targetIndex = 0; targetIndex < targets.Count; targetIndex++)
                 {
-                    Combatant target = targets[targetIndex];
+                    Combatant currentTarget = targets[targetIndex];
 
                     double staticDamage = 7 * (1 + (dexterity * 0.04));
-                    double rolledDamage = (staticDamage * (1 + (rng.Next(7, 14) / 10.0)));
+                    double rolledDamage = staticDamage * (rng.Next(7, 14) / 10.0);
 
-                    if (target.currentHealth > rolledDamage)
-                        target.currentHealth -= rolledDamage;
+                    if (currentTarget.currentHealth > rolledDamage)
+                        currentTarget.currentHealth -= rolledDamage;
                     else 
-                        target.currentHealth = 0;
+                        currentTarget.currentHealth = 0;
                 }
 
                 ability2CoolDown = 2;
@@ -91,10 +95,9 @@ public class ranger : Character
                 turnManager.isTurnDone = true;
                 turnManager.advanceTurn();
 
+                ability2CoolDown--;
 
             }
-
-            ability2CoolDown--;
 
         }
 

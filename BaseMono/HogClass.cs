@@ -14,6 +14,8 @@ public class hog : EnemyCharacter
         maxMana = 4;
         currentMana = 0;
         classType = "hog";
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = rng.Next(0, 10);
@@ -42,6 +44,8 @@ public class hog : EnemyCharacter
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+
+        damageDone = 0;
     }
     public override int attackSelector(Random rng)
     {
@@ -100,6 +104,8 @@ public class hog : EnemyCharacter
             target.currentHealth = 0;
         }
 
+        damageDone = rolledDamage;
+        
         turnManager.isTurnDone = true;
         turnManager.advanceTurn();
     }
@@ -124,6 +130,7 @@ public class hog : EnemyCharacter
             else
                 target.currentHealth = 0;
 
+            damageDone = rolledDamage;
         }
 
         currentMana-= 2;

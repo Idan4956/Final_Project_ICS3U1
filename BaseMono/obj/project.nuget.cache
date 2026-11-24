@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "W1Yn3TFH/yc=",
+  "dgSpecHash": "zmn2YFxYWxI=",
   "success": true,
-  "projectFilePath": "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj",
+  "projectFilePath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\idans\\.nuget\\packages\\monogame.content.builder.task\\3.8.6.1\\monogame.content.builder.task.3.8.6.1.nupkg.sha512",
     "C:\\Users\\idans\\.nuget\\packages\\monogame.framework.desktopgl\\3.8.6.1\\monogame.framework.desktopgl.3.8.6.1.nupkg.sha512",

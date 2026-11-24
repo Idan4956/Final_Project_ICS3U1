@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj": {}
+    "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj": {}
   },
   "projects": {
-    "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj": {
+    "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj",
+        "projectUniqueName": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj",
         "projectName": "BaseMono",
-        "projectPath": "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\BaseMono.csproj",
+        "projectPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\BaseMono.csproj",
         "packagesPath": "C:\\Users\\idans\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\BaseMono\\obj\\",
+        "outputPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\BaseMono\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\idans\\AppData\\Roaming\\NuGet\\NuGet.Config"

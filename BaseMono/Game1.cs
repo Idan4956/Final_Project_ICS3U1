@@ -7,7 +7,6 @@ using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
 using GameUtility;
-using System.Security.Cryptography.X509Certificates;
 using System.Net.Mime;
 using System.ComponentModel.Design;
 using System.Linq;
@@ -49,13 +48,12 @@ public class Game1 : Game
 
     //Fight Box
 
+    string playerTurn = "";
+
     Texture2D fightBox;
 
     Texture2D strikeButton;
     Texture2D strikeHoverButton;
-
-    Texture2D ability1Button;
-    Texture2D ability1HoverButton;
 
     Vector2 fightBoxLoc = new Vector2(285, 870);
 
@@ -64,14 +62,23 @@ public class Game1 : Game
 
     Vector2 ability1ButtonLoc = new Vector2(650, 920);
     Vector2 ability1HoverButtonLoc = new Vector2(650, 920);
+
+    Vector2 ability2ButtonLoc = new Vector2(980, 920);
+    Vector2 ability2HoverButtonLoc = new Vector2(980, 920);
+    
+    Vector2 playerTurnLoc = new Vector2(920, 870);
     
     Rectangle strikeButtonRec = new Rectangle(320, 920, 300, 80);
 
     Rectangle ability1ButtonRec = new Rectangle(650, 920, 300, 80);
 
+    Rectangle ability2ButtonRec = new Rectangle(980, 920, 300, 80);
+
     bool isStrikeButtonPressed;
     
     bool isAbility1ButtonPressed;
+
+    bool isAbility2ButtonPressed;
 
     Timer openEnemySelectionTimer = new Timer (50, false);
 
@@ -114,9 +121,13 @@ public class Game1 : Game
 
     string ability1Text = "Ability 1";
 
+    string ability2Text = "Ability 2";
+
     Vector2 strikeTextLoc = new Vector2(335, 935);
 
     Vector2 ability1TextLoc = new Vector2(665, 935);
+
+    Vector2 ability2TextLoc = new Vector2(995, 935);
     
     // Screens
     ClassSelectScreen classSelectScreen;
@@ -141,7 +152,13 @@ public class Game1 : Game
     Dictionary<int, Vector2> enemyNameBoxLoc = new Dictionary<int, Vector2>();
     Dictionary<int, Rectangle> enemyNameBoxRec = new Dictionary<int, Rectangle>();
 
+    Dictionary<int, Vector2> playerNameBoxLoc = new Dictionary<int, Vector2>();
+    Dictionary<int, Rectangle> playerNameBoxRec = new Dictionary<int, Rectangle>();
+
     Dictionary<int, Vector2> enemyNameLoc = new Dictionary<int, Vector2>();
+
+    Dictionary<int, Vector2> playerNameLoc = new Dictionary<int, Vector2>();
+
 
 
     public Game1()
@@ -287,8 +304,7 @@ public class Game1 : Game
             //Put player on event selection Screen
             break;
 
-            case FIGHT:
-
+            case FIGHT:            
             //Checks if there is anythign of type Character in list allCombatants
             bool arePlayersAlive = turnManager.allCombatants.OfType<Character>().Any();
             bool areEnemiesAlive = turnManager.allCombatants.OfType<EnemyCharacter>().Any();
@@ -308,27 +324,35 @@ public class Game1 : Game
 
             Combatant currentCombatant = turnManager.allCombatants[turnManager.currentCharacter];
 
+            playerTurn = Convert.ToString(currentCombatant.name);
+
             if (turnManager.isCurrentCharacterPlayer())
             {   
                 turnManager.startTurn(Effects);
 
                 if (mouse.LeftButton == ButtonState.Pressed && !(prevMouse.LeftButton == ButtonState.Pressed))
                 {
-                    if (strikeButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed)
+                    if (strikeButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed && !isAbility2ButtonPressed)
                     {   
                         isStrikeButtonPressed = true;    
                         openEnemySelectionTimer.ResetTimer(true);
                     }
 
-                    if (ability1ButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed)
+                    if (ability1ButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed && !isAbility2ButtonPressed)
                     {
                         isAbility1ButtonPressed = true;
+                        openEnemySelectionTimer.ResetTimer(true);
+                    }
+                    if (ability2ButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed && !isAbility2ButtonPressed)
+                    {
+                        isAbility2ButtonPressed = true;
                         openEnemySelectionTimer.ResetTimer(true);
                     }
                 }
             }
             else
             {
+                //Make it so that for pixies healing abilities it will heal
                 if (currentCombatant is EnemyCharacter currentPlayer)
                 {
                     currentPlayer.strike(playerTroops, turnManager, rng);
@@ -338,7 +362,7 @@ public class Game1 : Game
             Debug.WriteLine("is timer finished: " + openEnemySelectionTimer.IsFinished());
             Trace.WriteLine("timer counter: " + openEnemySelectionTimer.GetTimeRemaining());
 
-            if ((isStrikeButtonPressed || isAbility1ButtonPressed) && openEnemySelectionTimer.IsFinished())
+            if ((isStrikeButtonPressed || isAbility1ButtonPressed || isAbility2ButtonPressed) && openEnemySelectionTimer.IsFinished())
             {
                 //Used to make sure that the active player is of type Character, on top of making sure the active character is a player
                 if (currentCombatant is Character currentPlayer)
@@ -346,12 +370,22 @@ public class Game1 : Game
                     enemyNameBoxLoc.Clear();
                     enemyNameBoxRec.Clear();
 
+                    playerNameBoxLoc.Clear();
+                    playerNameBoxRec.Clear();
+
                     for (int i = 0; i < enemyTroops.Count; i++)
                     {
                         enemyNameBoxLoc[i] = new Vector2 (330 + 330 * i, 900);   
                         enemyNameBoxRec[i] = new Rectangle (330 + 330 * i, 900, 300, 80);  
 
                         enemyNameLoc[i] = new Vector2 (enemyNameBoxLoc[i].X + 100, enemyNameBoxLoc[i].Y + 20);   
+                    }
+                    for (int i = 0; i < playerTroops.Count; i++)
+                    {
+                        playerNameBoxLoc[i] = new Vector2 (330 + 330 * i, 900);   
+                        playerNameBoxRec[i] = new Rectangle (330 + 330 * i, 900, 300, 80);  
+
+                        playerNameLoc[i] = new Vector2 (playerNameBoxLoc[i].X + 100, playerNameBoxLoc[i].Y + 20);   
                     }
                     if (isStrikeButtonPressed)
                     {
@@ -365,20 +399,46 @@ public class Game1 : Game
                         }
                     }
                     else if (isAbility1ButtonPressed)
-                    {
-                        for (int i = 0; i < enemyTroops.Count; i++)
+                    {   if (currentPlayer is cleric)
                         {
-                            if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
+                            for (int i = 0; i < playerTroops.Count; i++)
                             {
-                                if (currentPlayer is cleric)
+                                currentPlayer.useSkillOne(playerTroops[i], rng, turnManager);
+                                isAbility1ButtonPressed = false;
+                            }
+                        }
+                        else 
+                        {
+                            for (int i = 0; i < enemyTroops.Count; i++)
+                            {
+                                if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
                                 {
-                                    currentPlayer.useSkillOne(playerTroops[i], rng, turnManager);
+                                currentPlayer.useSkillOne(enemyTroops[i], rng, turnManager);
                                     isAbility1ButtonPressed = false;
                                 }
-                                else 
+                            }
+                        }
+                    }
+                    else if (isAbility2ButtonPressed)
+                    {
+                        if (!(currentPlayer is cleric))
+                        {
+                            for (int i = 0; i < enemyTroops.Count; i++)
+                            {
+                                if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
+                                {    
+                                    currentPlayer.useSkillTwo(enemyTroops, enemyTroops[i], rng, turnManager);
+                                    isAbility2ButtonPressed = false;       
+                                }
+                            }
+                        }
+                        else 
+                        {   for (int i = 0; i < playerTroops.Count; i++)
+                            {
+                                if (playerNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && playerTroops[i].currentHealth > 0)
                                 {
-                                    currentPlayer.useSkillOne(enemyTroops[i], rng, turnManager);
-                                    isAbility1ButtonPressed = false;
+                                    currentPlayer.useSkillTwo(playerTroops, enemyTroops[i], rng, turnManager);
+                                    isAbility2ButtonPressed = false;
                                 }
                             }
                         }
@@ -435,25 +495,45 @@ public class Game1 : Game
                 _spriteBatch.Draw(fightBox, fightBoxLoc, Color.White);
                 // _spriteBatch.DrawString(font, strikeText, strikeTextLoc, Color.White);
             
-                if (!strikeButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed)
+                if (!strikeButtonRec.Contains(mouse.Position) && !isStrikeButtonPressed && !isAbility1ButtonPressed && !isAbility2ButtonPressed)
                 {
                     _spriteBatch.Draw(strikeButton, strikeButtonLoc, Color.White);
                     _spriteBatch.DrawString(font, strikeText, strikeTextLoc, Color.White);
 
                     _spriteBatch.Draw(strikeButton, ability1ButtonLoc, Color.White);
                     _spriteBatch.DrawString(font, ability1Text, ability1TextLoc, Color.White);
+
+                    _spriteBatch.Draw(strikeButton, ability2ButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, ability2Text, ability2TextLoc, Color.White);
                 }
-                else if ((isStrikeButtonPressed || isAbility1ButtonPressed) && openEnemySelectionTimer.IsFinished())
-                {
-                    for (int i = 0; i < enemyTroops.Count; i++)
+                else if ((isStrikeButtonPressed || isAbility1ButtonPressed || isAbility2ButtonPressed) && openEnemySelectionTimer.IsFinished())
+                {   
+                    if (turnManager.allCombatants[turnManager.currentCharacter] is cleric && (isAbility1ButtonPressed || isAbility2ButtonPressed))
                     {
-                        if (enemyNameBoxRec[i].Contains(mouse.Position))
+                        for (int i = 0; i < playerTroops.Count; i++)
+                    {
+                        if (playerNameBoxRec[i].Contains(mouse.Position))
                         {
-                            _spriteBatch.Draw(strikeHoverButton, enemyNameBoxLoc[i], Color.White);
+                            _spriteBatch.Draw(strikeHoverButton, playerNameBoxLoc[i], Color.White);
                         }
                         else 
                         {
-                            _spriteBatch.Draw(strikeButton, enemyNameBoxLoc[i], Color.White);
+                            _spriteBatch.Draw(strikeButton, playerNameBoxLoc[i], Color.White);
+                        }
+                    }
+                    }
+                    else
+                    {
+                        for (int i = 0; i < enemyTroops.Count; i++)
+                        {
+                            if (enemyNameBoxRec[i].Contains(mouse.Position))
+                            {
+                                _spriteBatch.Draw(strikeHoverButton, enemyNameBoxLoc[i], Color.White);
+                            }
+                            else 
+                            {
+                                _spriteBatch.Draw(strikeButton, enemyNameBoxLoc[i], Color.White);
+                            }
                         }
                     }
                 }
@@ -464,14 +544,32 @@ public class Game1 : Game
 
                     _spriteBatch.Draw(strikeButton, ability1ButtonLoc, Color.White);
                     _spriteBatch.DrawString(font, ability1Text, ability1TextLoc, Color.White);
+
+                    _spriteBatch.Draw(strikeButton, ability2ButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, ability2Text, ability2TextLoc, Color.White);
+
                 }
-                if (!isAbility1ButtonPressed && !isStrikeButtonPressed && ability1ButtonRec.Contains(mouse.Position))
+                if (!isAbility1ButtonPressed && !isStrikeButtonPressed && !isAbility2ButtonPressed && ability1ButtonRec.Contains(mouse.Position))
                 {
                     _spriteBatch.Draw(strikeHoverButton, ability1HoverButtonLoc, Color.White);
                     _spriteBatch.DrawString(font, ability1Text, ability1TextLoc, Color.White);
 
                     _spriteBatch.Draw(strikeButton, strikeButtonLoc, Color.White);
                     _spriteBatch.DrawString(font, strikeText, strikeTextLoc, Color.White);
+
+                    _spriteBatch.Draw(strikeButton, ability2ButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, ability2Text, ability2TextLoc, Color.White);
+                }
+                if (!isAbility2ButtonPressed && !isStrikeButtonPressed && !isAbility1ButtonPressed && ability2ButtonRec.Contains(mouse.Position))
+                {
+                    _spriteBatch.Draw(strikeButton, ability1HoverButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, ability1Text, ability1TextLoc, Color.White);
+
+                    _spriteBatch.Draw(strikeButton, strikeButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, strikeText, strikeTextLoc, Color.White);
+
+                    _spriteBatch.Draw(strikeHoverButton, ability2ButtonLoc, Color.White);
+                    _spriteBatch.DrawString(font, ability2Text, ability2TextLoc, Color.White);
                 }
             }
 
@@ -479,7 +577,7 @@ public class Game1 : Game
             {
                 Combatant troop = playerTroops[i];
                 string troopName = playerTroops[i].name;
-                string troopHealth = Convert.ToString(Math.Round(playerTroops[i].currentHealth));
+                string troopHealth = Convert.ToString(Math.Round(playerTroops[i].currentHealth + 1));
                 Texture2D texture = null;
                 Vector2 troopCords = new Vector2 (playerTroopRects[troop].X, playerTroopRects[troop].Y - font.LineSpacing - 5);
                 Vector2 troopHealthCords = new Vector2 (playerTroopRects[troop].X + 50, playerTroopRects[troop].Y - font.LineSpacing - 5);
@@ -513,6 +611,11 @@ public class Game1 : Game
                         _spriteBatch.Draw(texture, playerTroopRects[troop], Color.White);
                         _spriteBatch.DrawString(font, troopName, troopCords, Color.White);
                         _spriteBatch.DrawString(font, troopHealth, troopHealthCords, Color.Red);
+
+                        if ((isStrikeButtonPressed || isAbility1ButtonPressed || isAbility2ButtonPressed) && openEnemySelectionTimer.IsFinished() && turnManager.allCombatants[turnManager.currentCharacter] is cleric)
+                        {
+                            _spriteBatch.DrawString(font, Convert.ToString(turnManager.allCombatants[turnManager.currentCharacter].name), playerNameLoc[i], Color.White);
+                        }
                     }
                 }
             }
@@ -521,7 +624,7 @@ public class Game1 : Game
             {
                 Combatant troop = enemyTroops[i];
                 string enemyName = "";
-                string enemyHealth = Convert.ToString(Math.Round(enemyTroops[i].currentHealth));
+                string enemyHealth = Convert.ToString(Math.Round(enemyTroops[i].currentHealth + 1));
                 Texture2D texture = null;
                 Vector2 enemyCords = new Vector2 (enemyTroopRects[troop].X, enemyTroopRects[troop].Y - font.LineSpacing - 5);
                 Vector2 enemyHealthCords = new Vector2 (enemyTroopRects[troop].X + 80, enemyTroopRects[troop].Y - font.LineSpacing - 5);
@@ -553,13 +656,15 @@ public class Game1 : Game
                         _spriteBatch.Draw(texture, enemyTroopRects[troop], Color.White);
                         _spriteBatch.DrawString(font, enemyName, enemyCords, Color.White);
                         _spriteBatch.DrawString(font, enemyHealth, enemyHealthCords, Color.Red);
-                        if ((isStrikeButtonPressed || isAbility1ButtonPressed) && openEnemySelectionTimer.IsFinished())
+                        if ((isStrikeButtonPressed || isAbility1ButtonPressed || isAbility2ButtonPressed) && openEnemySelectionTimer.IsFinished() && !(turnManager.allCombatants[turnManager.currentCharacter] is cleric))
                         {
                             _spriteBatch.DrawString(font, enemyName, enemyNameLoc[i], Color.White);
                         }
                     }
                 }
             }
+
+            _spriteBatch.DrawString(font, playerTurn, playerTurnLoc, Color.White);
         }
 
         if (gameState == 7)

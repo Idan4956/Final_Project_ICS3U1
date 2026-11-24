@@ -7811,11 +7811,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\Builder\\Builder.csproj",
+      "projectUniqueName": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\Builder\\Builder.csproj",
       "projectName": "Builder",
-      "projectPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\Builder\\Builder.csproj",
+      "projectPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\Builder\\Builder.csproj",
       "packagesPath": "C:\\Users\\idans\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProjectPractice\\Builder\\obj\\",
+      "outputPath": "C:\\Users\\idans\\Desktop\\ICS-3\\Assignments\\FinalProject\\Builder\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\idans\\AppData\\Roaming\\NuGet\\NuGet.Config"

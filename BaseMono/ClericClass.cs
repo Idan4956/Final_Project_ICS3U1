@@ -11,6 +11,8 @@ public class cleric : Character
         currentHealth = maxHealth;
         maxMana = 4;
         currentMana = 0;
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = 0;
@@ -26,6 +28,8 @@ public class cleric : Character
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+        
+        damageDone = 0;
     }
 
     //Abilities
@@ -37,11 +41,15 @@ public class cleric : Character
                 currentMana --;
 
                 double staticHeal = 4 * (1 + (faith * 0.05));
-                double rolledHeal = (staticHeal *(1 + (rng.Next(7,14) / 10.0)));
+                double rolledHeal = staticHeal *(rng.Next(7,14) / 10.0);
 
-                if (target.currentHealth > 0.0)
+                if (target.currentHealth > 0.0 && target.currentHealth + rolledHeal < target.maxHealth)
                 {
                     target.currentHealth += rolledHeal;
+                }
+                else if (target.currentHealth > 0.0 && target.currentHealth < target.maxHealth)
+                {
+                    target.currentHealth = target.maxHealth;
                 }
 
                 turnManager.isTurnDone = true;
@@ -49,7 +57,7 @@ public class cleric : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager)
         {
             if (targets == null || targets.Count == 0)
             {
@@ -65,10 +73,12 @@ public class cleric : Character
                     Combatant target = targets[targetIndex];
 
                     double staticHeal = 6 * (1 + (dexterity * 0.04));
-                    double rolledHeal = (staticHeal * (1 + (rng.Next(7, 14) / 10.0)));
+                    double rolledHeal = staticHeal * (rng.Next(7, 14) / 10.0);
 
-                    if (target.currentHealth > 0.0)
+                    if (target.currentHealth > 0.0 && target.currentHealth + rolledHeal < target.maxHealth)
                         target.currentHealth += rolledHeal;
+                    else if (target.currentHealth > 0.0 && target.currentHealth < target.maxHealth)
+                        target.currentHealth = maxHealth;
                 }
 
                 ability2CoolDown = 3;

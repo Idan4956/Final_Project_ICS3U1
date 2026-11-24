@@ -11,6 +11,8 @@ public class rogue : Character
         currentHealth = maxHealth;
         maxMana = 4;
         currentMana = 0;
+        level = 0;
+        experience = 0;
 
         //Initial Stats
         strength = 0;
@@ -26,6 +28,8 @@ public class rogue : Character
         dodgeChance = 10;
         critChance = 10;
         missChance = 10;
+        
+        damageDone = 0;
     }
 
     //Abilities
@@ -37,7 +41,7 @@ public class rogue : Character
                 currentMana --;
 
                 double staticDamage = 4 * (1 + (dexterity * 0.05));
-                double rolledDamage = (staticDamage *(1 + (rng.Next(7,14) / 10.0)));
+                double rolledDamage = staticDamage * (rng.Next(7,14) / 10.0);
 
                 if (target.currentHealth > rolledDamage)
                 {
@@ -56,7 +60,7 @@ public class rogue : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager)
         {
             if (targets == null || targets.Count == 0)
             {

@@ -12,6 +12,8 @@ public abstract class Combatant
     public int maxMana { get; set; }
     public int currentMana { get; set; }
     public string classType { get; set;}
+    public int level{ get; set;}
+    public int experience { get; set;}
 
     //Stats 
     public int strength { get; set; }
@@ -34,6 +36,9 @@ public abstract class Combatant
     public double dodgeChance { get; set;}
     public double critChance { get; set;}
     public double missChance { get; set;}
+
+    //Get info
+    public double damageDone {get; set;}
 
     //Make Attacks check true hit and do miss and dodge stuff
     public bool trueHit;
