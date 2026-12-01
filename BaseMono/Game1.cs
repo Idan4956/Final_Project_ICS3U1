@@ -46,6 +46,10 @@ public class Game1 : Game
 
     string defeatText = "Defeat";
 
+    //Inventory
+
+    bool enterFight = false;
+
     //Fight Box
 
     string playerTurn = "";
@@ -124,15 +128,17 @@ public class Game1 : Game
     string ability2Text = "Ability 2";
 
     Vector2 strikeTextLoc = new Vector2(335, 935);
-
     Vector2 ability1TextLoc = new Vector2(665, 935);
-
     Vector2 ability2TextLoc = new Vector2(995, 935);
+
+    Vector2 currentExperienceTextLoc = new Vector2(300, 300);
+    Vector2 currentExperienceNeededTextLoc = new Vector2(330, 300);
     
     // Screens
     ClassSelectScreen classSelectScreen;
     EnemyGeneration enemyGeneration;
     TurnManager turnManager;
+    Leveling leveling = new Leveling();
     Effects Effects;
 
     //Input stuff
@@ -261,7 +267,7 @@ public class Game1 : Game
                 else if (playerSelectConfirmRec.Contains(mouse.Position))
                 {
                     classSelectScreen = new ClassSelectScreen(playerTroops, playerSelectNum);
-                    gameState = 2;
+                    gameState = CLASSSELECT;
                 }
             }
 
@@ -274,30 +280,9 @@ public class Game1 : Game
             //Send players to first fight
             if (classSelectScreen.IsDone)
             {
-                for (int i = 0; i < playerTroops.Count; i++)
-                {
-                    playerTroopRects[playerTroops[i]] = new Rectangle (200, screenHeight -450 - (100 * i), Convert.ToInt32(fighterImg.Width * TROOPSCALESIZE), Convert.ToInt32(fighterImg.Height * TROOPSCALESIZE));
-                }
-
-                enemyGeneration = new EnemyGeneration(playerTroops, enemyTroops);
-
-                enemyGeneration.update(rng);
-
-                for (int i = 0; i < enemyTroops.Count; i++)
-                {
-                    enemyTroopRects[enemyTroops[i]] = new Rectangle (900, screenHeight -450 - (100 * i), Convert.ToInt32(fighterImg.Width * TROOPSCALESIZE), Convert.ToInt32(fighterImg.Height * TROOPSCALESIZE));
-                }
-                
-                turnManager = new TurnManager();
-                turnManager.allCombatants.AddRange(playerTroops);
-                turnManager.allCombatants.AddRange(enemyTroops);
-                turnManager.currentCharacter = 0;
-
-                Effects = new Effects(turnManager);
-
-                gameState = 4;
+                leveling.currentWave = 1;
+                StartFight();
             }
-
             break;
 
             case EVENT:
@@ -393,7 +378,7 @@ public class Game1 : Game
                         {
                             if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
                             {
-                                currentPlayer.basicStrike(enemyTroops[i], rng, turnManager);
+                                currentPlayer.basicStrike(enemyTroops[i], rng, turnManager, leveling);
                                 isStrikeButtonPressed = false;
                             }
                         }
@@ -403,7 +388,7 @@ public class Game1 : Game
                         {
                             for (int i = 0; i < playerTroops.Count; i++)
                             {
-                                currentPlayer.useSkillOne(playerTroops[i], rng, turnManager);
+                                currentPlayer.useSkillOne(playerTroops[i], rng, turnManager, leveling);
                                 isAbility1ButtonPressed = false;
                             }
                         }
@@ -413,7 +398,7 @@ public class Game1 : Game
                             {
                                 if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
                                 {
-                                currentPlayer.useSkillOne(enemyTroops[i], rng, turnManager);
+                                currentPlayer.useSkillOne(enemyTroops[i], rng, turnManager, leveling);
                                     isAbility1ButtonPressed = false;
                                 }
                             }
@@ -427,7 +412,7 @@ public class Game1 : Game
                             {
                                 if (enemyNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && enemyTroops[i].currentHealth > 0)
                                 {    
-                                    currentPlayer.useSkillTwo(enemyTroops, enemyTroops[i], rng, turnManager);
+                                    currentPlayer.useSkillTwo(enemyTroops, enemyTroops[i], rng, turnManager, leveling);
                                     isAbility2ButtonPressed = false;       
                                 }
                             }
@@ -437,7 +422,7 @@ public class Game1 : Game
                             {
                                 if (playerNameBoxRec[i].Contains(mouse.Position) && mouse.LeftButton == ButtonState.Pressed && prevMouse.LeftButton != ButtonState.Pressed && playerTroops[i].currentHealth > 0)
                                 {
-                                    currentPlayer.useSkillTwo(playerTroops, enemyTroops[i], rng, turnManager);
+                                    currentPlayer.useSkillTwo(playerTroops, enemyTroops[i], rng, turnManager, leveling);
                                     isAbility2ButtonPressed = false;
                                 }
                             }
@@ -450,6 +435,15 @@ public class Game1 : Game
 
             case INVENTORY:
             //Put player on inventory Screen
+            enterFight = true;
+
+            if (enterFight == true)
+            {
+                enterFight = false;
+
+                leveling.currentWave++;
+                StartFight();
+            }
             break;
 
             case VICTORY:
@@ -512,13 +506,16 @@ public class Game1 : Game
                     {
                         for (int i = 0; i < playerTroops.Count; i++)
                     {
-                        if (playerNameBoxRec[i].Contains(mouse.Position))
+                        if (playerTroops[i].currentHealth > 0)
                         {
-                            _spriteBatch.Draw(strikeHoverButton, playerNameBoxLoc[i], Color.White);
-                        }
-                        else 
-                        {
-                            _spriteBatch.Draw(strikeButton, playerNameBoxLoc[i], Color.White);
+                            if (playerNameBoxRec[i].Contains(mouse.Position))
+                            {
+                                _spriteBatch.Draw(strikeHoverButton, playerNameBoxLoc[i], Color.White);
+                            }
+                            else 
+                            {
+                                _spriteBatch.Draw(strikeButton, playerNameBoxLoc[i], Color.White);
+                            }
                         }
                     }
                     }
@@ -526,13 +523,16 @@ public class Game1 : Game
                     {
                         for (int i = 0; i < enemyTroops.Count; i++)
                         {
-                            if (enemyNameBoxRec[i].Contains(mouse.Position))
+                            if (enemyTroops[i].currentHealth > 0)
                             {
-                                _spriteBatch.Draw(strikeHoverButton, enemyNameBoxLoc[i], Color.White);
-                            }
-                            else 
-                            {
-                                _spriteBatch.Draw(strikeButton, enemyNameBoxLoc[i], Color.White);
+                                if (enemyNameBoxRec[i].Contains(mouse.Position))
+                                {
+                                    _spriteBatch.Draw(strikeHoverButton, enemyNameBoxLoc[i], Color.White);
+                                }
+                                else 
+                                {
+                                    _spriteBatch.Draw(strikeButton, enemyNameBoxLoc[i], Color.White);
+                                }
                             }
                         }
                     }
@@ -665,9 +665,13 @@ public class Game1 : Game
             }
 
             _spriteBatch.DrawString(font, playerTurn, playerTurnLoc, Color.White);
+
+            _spriteBatch.DrawString(font, Convert.ToString(turnManager.allCombatants[turnManager.currentCharacter].experience), currentExperienceTextLoc, Color.White);
+            _spriteBatch.DrawString(font, Convert.ToString(leveling.experienceNeeded[turnManager.allCombatants[turnManager.currentCharacter].level]), currentExperienceNeededTextLoc, Color.White);
+
         }
 
-        if (gameState == 7)
+        if (gameState == DEFEAT)
         {
             _spriteBatch.DrawString(font, defeatText, fightBoxLoc, Color.White);
         }
@@ -675,5 +679,32 @@ public class Game1 : Game
         _spriteBatch.End();
         
         base.Draw(gameTime);
+    }
+
+    private void StartFight()
+    {
+
+        for (int i = 0; i < playerTroops.Count; i++)
+        {
+            playerTroopRects[playerTroops[i]] = new Rectangle (200, screenHeight -450 - (100 * i), Convert.ToInt32(fighterImg.Width * TROOPSCALESIZE), Convert.ToInt32(fighterImg.Height * TROOPSCALESIZE));
+        }
+
+        enemyGeneration = new EnemyGeneration(playerTroops, enemyTroops);
+
+        enemyGeneration.update(rng);
+
+        for (int i = 0; i < enemyTroops.Count; i++)
+        {
+            enemyTroopRects[enemyTroops[i]] = new Rectangle (900, screenHeight -450 - (100 * i), Convert.ToInt32(fighterImg.Width * TROOPSCALESIZE), Convert.ToInt32(fighterImg.Height * TROOPSCALESIZE));
+        }
+        
+        turnManager = new TurnManager();
+        turnManager.allCombatants.AddRange(playerTroops);
+        turnManager.allCombatants.AddRange(enemyTroops);
+        turnManager.currentCharacter = 0;
+
+        Effects = new Effects(turnManager);
+
+        gameState = FIGHT;
     }
 }

@@ -672,3 +672,5 @@ C:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\refint\B
 C:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\Builder.pdb
 C:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\Builder.genruntimeconfig.cache
 C:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\ref\Builder.dll
+c:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\Builder.csproj.CoreCompileInputs.cache
+c:\Users\idans\Desktop\ICS-3\Assignments\FinalProject\Builder\obj\Debug\Builder.sourcelink.json

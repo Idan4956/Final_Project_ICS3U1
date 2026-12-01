@@ -33,7 +33,7 @@ public class cleric : Character
     }
 
     //Abilities
-        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager)
+        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager, Leveling leveling)
         {
             //Start heal logic
             if (currentMana >= 1)
@@ -51,13 +51,14 @@ public class cleric : Character
                 {
                     target.currentHealth = target.maxHealth;
                 }
+                
 
                 turnManager.isTurnDone = true;
                 turnManager.advanceTurn();
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager, Leveling leveling)
         {
             if (targets == null || targets.Count == 0)
             {

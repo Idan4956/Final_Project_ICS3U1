@@ -33,7 +33,7 @@ public class fighter : Character
     }
 
     //Abilities
-        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager)
+        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager, Leveling leveling)
         {
             //Start attack logic
             if (currentMana >= 1)
@@ -47,10 +47,15 @@ public class fighter : Character
                 {
                     target.currentHealth -= rolledDamage;
                 }
-
+                else if (target.currentHealth > 0 && target.currentHealth - rolledDamage <= 0.0)
+                {
+                    Character character = (Character) turnManager.allCombatants[turnManager.currentCharacter];
+                    leveling.GainExperience(turnManager, character);
+                    target.currentHealth = 0;
+                }
                 else
                 {
-                    target.currentHealth = 0;
+                    target.currentHealth = 0.0;
                 }
 
                 turnManager.isTurnDone = true;
@@ -58,7 +63,7 @@ public class fighter : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target, Random rng, TurnManager turnManager, Leveling leveling)
         {
             if (targets == null || targets.Count == 0)
             {
@@ -76,8 +81,16 @@ public class fighter : Character
                     double rolledDamage = staticDamage * (rng.Next(7, 14) / 10.0);
                     if (target.currentHealth - rolledDamage >= 0.0)
                         target.currentHealth -= rolledDamage;
-                    else
+                    else if (target.currentHealth > 0 && target.currentHealth - rolledDamage <= 0.0)
+                    {
+                        Character character = (Character) turnManager.allCombatants[turnManager.currentCharacter];
+                        leveling.GainExperience(turnManager, character);
                         target.currentHealth = 0;
+                    }
+                    else
+                    {
+                        target.currentHealth = 0.0;
+                    }
                 }
             
                 ability2CoolDown = 3;

@@ -25,6 +25,8 @@ public class EnemyGeneration
 
     public void update(Random rng)
     {
+        enemyTroops.Clear();
+        
         int totalEnemies = 2;
         totalEnemies += playerTroops.Count;
 
@@ -58,7 +60,6 @@ public class EnemyGeneration
             {
                 newEnemy = new wanderer(enemyName, rng);
             } 
-
             enemyTroops.Add(newEnemy);
 
             newEnemy = null;

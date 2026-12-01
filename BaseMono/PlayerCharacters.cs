@@ -8,7 +8,7 @@ public abstract class Character : Combatant
     public int ability2CoolDown { get; set;}
 
     //Basic Attacks
-    public virtual void basicStrike(Combatant target, Random rng, TurnManager turnManager)
+    public virtual void basicStrike(Combatant target, Random rng, TurnManager turnManager, Leveling leveling)
     {
         double staticDamage = 4 * (1 + (this.strength * 0.05));
 
@@ -18,9 +18,15 @@ public abstract class Character : Combatant
         {
             target.currentHealth -= rolledDamage;              
         }
+        else if (target.currentHealth > 0 && target.currentHealth <= rolledDamage)
+        {
+            Character character = (Character) turnManager.allCombatants[turnManager.currentCharacter];
+            leveling.GainExperience(turnManager, character);
+            target.currentHealth = 0.0;
+        }
         else
         {
-            target.currentHealth = 0;
+            target.currentHealth = 0.0;
         }
 
         turnManager.isTurnDone = true;
@@ -47,7 +53,7 @@ public abstract class Character : Combatant
 
 
     //Abilities
-    public abstract void useSkillOne(Combatant target, Random rng, TurnManager turnManager);
-    public abstract void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target,Random rng, TurnManager turnManager);
+    public abstract void useSkillOne(Combatant target, Random rng, TurnManager turnManager, Leveling leveling);
+    public abstract void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant target,Random rng, TurnManager turnManager, Leveling leveling);
 
 }

@@ -33,7 +33,7 @@ public class rogue : Character
     }
 
     //Abilities
-        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager)
+        public override void useSkillOne(Combatant target, Random rng, TurnManager turnManager, Leveling leveling)
         {
             //Start attack logic
             if (currentMana >= 1)
@@ -49,10 +49,15 @@ public class rogue : Character
 
                     target.trappedStacks += 2;
                 }
-
+                else if (target.currentHealth > 0 && target.currentHealth - rolledDamage <= 0.0)
+                {
+                    Character character = (Character) turnManager.allCombatants[turnManager.currentCharacter];
+                    leveling.GainExperience(turnManager, character);
+                    target.currentHealth = 0;
+                }
                 else
                 {
-                    target.currentHealth = 0;
+                    target.currentHealth = 0.0;
                 }
 
                 turnManager.isTurnDone = true;
@@ -60,7 +65,7 @@ public class rogue : Character
             }
         }
 
-        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager)
+        public override void useSkillTwo(IReadOnlyList<Combatant> targets, Combatant selectedTarget, Random rng, TurnManager turnManager, Leveling leveling)
         {
             if (targets == null || targets.Count == 0)
             {
