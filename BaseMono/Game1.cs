@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
@@ -7,11 +6,9 @@ using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
 using GameUtility;
-using System.Net.Mime;
-using System.ComponentModel.Design;
 using System.Linq;
-using System.Net.Sockets;
 using System.Diagnostics;
+using Microsoft.Xna.Framework.Content;
 
 namespace BaseMono;
 
@@ -86,6 +83,10 @@ public class Game1 : Game
 
     Timer openEnemySelectionTimer = new Timer (50, false);
 
+    //Inventory 
+
+    
+
     //PlayerCharacters
     Texture2D fighterImg;
     Texture2D rangerImg;
@@ -137,8 +138,9 @@ public class Game1 : Game
     // Screens
     ClassSelectScreen classSelectScreen;
     EnemyGeneration enemyGeneration;
-    TurnManager turnManager;
+    TurnManager turnManager = new TurnManager();
     Leveling leveling = new Leveling();
+    Inventory inventory = new Inventory();
     Effects Effects;
 
     //Input stuff
@@ -202,7 +204,11 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+        font = Content.Load<SpriteFont>("Fonts/SignFont.spritesheet");
+
         // TODO: use this.Content to load your game content here
+
+        inventory.LoadContent(Content, font);
 
         forestBG = Content.Load<Texture2D>("Images/Backgrounds/ForestBG");
 
@@ -226,8 +232,7 @@ public class Game1 : Game
 
         forestBGRec = new Rectangle (0, 0, screenWidth, screenHeight);
 
-        font = Content.Load<SpriteFont>("Fonts/SignFont.spritesheet");
-            
+        
     }
 
     protected override void Update(GameTime gameTime)
@@ -268,7 +273,7 @@ public class Game1 : Game
                 {
                     classSelectScreen = new ClassSelectScreen(playerTroops, playerSelectNum);
                     gameState = CLASSSELECT;
-                }
+                }  
             }
 
             break;
@@ -294,7 +299,11 @@ public class Game1 : Game
             bool arePlayersAlive = turnManager.allCombatants.OfType<Character>().Any();
             bool areEnemiesAlive = turnManager.allCombatants.OfType<EnemyCharacter>().Any();
 
+            AbilityNames(turnManager);
+
             openEnemySelectionTimer.Update(gameTime);
+
+            leveling.LevelUp(turnManager);
 
             if (!arePlayersAlive)
             {
@@ -344,8 +353,8 @@ public class Game1 : Game
                 }
             }
 
-            Debug.WriteLine("is timer finished: " + openEnemySelectionTimer.IsFinished());
-            Trace.WriteLine("timer counter: " + openEnemySelectionTimer.GetTimeRemaining());
+            //Debug.WriteLine("is timer finished: " + openEnemySelectionTimer.IsFinished());
+            //Trace.WriteLine("timer counter: " + openEnemySelectionTimer.GetTimeRemaining());
 
             if ((isStrikeButtonPressed || isAbility1ButtonPressed || isAbility2ButtonPressed) && openEnemySelectionTimer.IsFinished())
             {
@@ -435,7 +444,14 @@ public class Game1 : Game
 
             case INVENTORY:
             //Put player on inventory Screen
-            enterFight = true;
+            enterFight = false;
+
+            inventory.Update(turnManager, mouse, prevMouse);
+
+            if (mouse.RightButton == ButtonState.Pressed)
+            {
+                enterFight = true;
+            }
 
             if (enterFight == true)
             {
@@ -469,7 +485,7 @@ public class Game1 : Game
         _spriteBatch.Draw(forestBG, forestBGRec, Color.White);
 
         //Draw in player num select
-        if (gameState == 1)
+        if (gameState == PLAYERNUMSELECT)
         {
             _spriteBatch.DrawString(font, playerSelect, playerSelectLoc, Color.White);
             _spriteBatch.DrawString(font, playerSelectDown, playerSelectDownLoc, Color.White);
@@ -478,11 +494,11 @@ public class Game1 : Game
         }
 
         //Draw in player class Select
-        if (gameState == 2)
+        if (gameState == CLASSSELECT)
         {
             classSelectScreen.draw(_spriteBatch, font);
         }
-        if (gameState == 4)
+        if (gameState == FIGHT)
         {
             if (turnManager.isCurrentCharacterPlayer())
             {
@@ -676,6 +692,11 @@ public class Game1 : Game
             _spriteBatch.DrawString(font, defeatText, fightBoxLoc, Color.White);
         }
 
+        if (gameState == INVENTORY)
+        {
+            inventory.Draw(_spriteBatch, mouse, turnManager, font);
+        }
+
         _spriteBatch.End();
         
         base.Draw(gameTime);
@@ -686,6 +707,15 @@ public class Game1 : Game
 
         for (int i = 0; i < playerTroops.Count; i++)
         {
+            if (playerTroops[i].currentHealth + playerTroops[i].maxHealth * 0.3 <= playerTroops[i].maxHealth)
+            {
+                playerTroops[i].currentHealth += playerTroops[i].maxHealth * 0.3;
+            }
+            else 
+            {
+                playerTroops[i].currentHealth = playerTroops[i].maxHealth;
+            }
+
             playerTroopRects[playerTroops[i]] = new Rectangle (200, screenHeight -450 - (100 * i), Convert.ToInt32(fighterImg.Width * TROOPSCALESIZE), Convert.ToInt32(fighterImg.Height * TROOPSCALESIZE));
         }
 
@@ -706,5 +736,36 @@ public class Game1 : Game
         Effects = new Effects(turnManager);
 
         gameState = FIGHT;
+    }
+
+    public void AbilityNames(TurnManager turnManager)
+    {
+        //Planned to use a switch, but "is" is not supported in a Switch
+
+        if (turnManager.allCombatants[turnManager.currentCharacter] is fighter)
+        {
+            ability1Text = "Stab";
+            ability2Text = "Double Slash";
+        }
+        if (turnManager.allCombatants[turnManager.currentCharacter] is wizard)
+        {
+            ability1Text = "Fire Strike";
+            ability2Text = "Poison Cloud";
+        }
+        if (turnManager.allCombatants[turnManager.currentCharacter] is ranger)
+        {
+            ability1Text = "Shoot";
+            ability2Text = "Arrow Rain";
+        }
+        if (turnManager.allCombatants[turnManager.currentCharacter] is rogue)
+        {
+            ability1Text = "Small Trap";
+            ability2Text = "Sneak";
+        }
+        if (turnManager.allCombatants[turnManager.currentCharacter] is cleric)
+        {
+            ability1Text = "Small Heal";
+            ability2Text = "Team Heal";
+        }
     }
 }

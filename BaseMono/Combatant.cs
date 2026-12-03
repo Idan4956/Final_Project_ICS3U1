@@ -14,6 +14,7 @@ public abstract class Combatant
     public string classType { get; set;}
     public int level{ get; set;}
     public int experience { get; set;}
+    public int statPoints { get; set;}
 
     //Stats 
     public int strength { get; set; }
@@ -40,14 +41,6 @@ public abstract class Combatant
     //Get info
     public double damageDone {get; set;}
 
-    //Make Attacks check true hit and do miss and dodge stuff
+    //Check if the target has trueHit
     public bool trueHit;
-    protected bool hitPass (TurnManager turnManager, Game1 target, Random rng)
-    {
-        if (trueHit)
-            return true;
-
-        //only returns if both parameters pass
-        return rng.NextDouble() >= missChance && rng.NextDouble() >= dodgeChance;
-    }
 }

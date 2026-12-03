@@ -14,6 +14,7 @@ public class fighter : Character
         classType = "fighter";
         level = 0;
         experience = 0;
+        statPoints = 0;
 
         //Initial Stats
         strength = 3;
@@ -38,6 +39,7 @@ public class fighter : Character
             //Start attack logic
             if (currentMana >= 1)
             {
+                ability2CoolDown--;
                 currentMana --;
 
                 double staticDamage = 5 * (1 + (strength * 0.05));

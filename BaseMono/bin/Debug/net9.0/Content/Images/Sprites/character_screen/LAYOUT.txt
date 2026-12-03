@@ -1,0 +1,53 @@
+CHARACTER SCREEN - 1920x1080 SCREEN COORDINATES (top-left of each image)
+Draw with SamplerState.PointClamp. Font used for baked text: Press Start 2P (Google Fonts, free).
+Dynamic text positions are the TOP-LEFT of the text unless marked "right-aligned" (x = right edge) or "centred".
+Text sizes match the baked text: small = 16px, large = 24px.
+
+BACKGROUNDS (draw first, at 0,0)
+  stats_background.png / abilities_background.png   full 1920x1080, dimmed forest included
+  stats_overlay.png / abilities_overlay.png         same but transparent outside the panel (to draw over live combat)
+
+TABS (both screens)                       240x64
+  tab_stats_[normal|hover|active]          (220, 138)
+  tab_abilities_[normal|hover|active]      (476, 138)
+
+==================== STATS SCREEN ====================
+Character sprite         centre at (410, 346), fits inside 224x224 (frame interior 298,234 -> 522,458)
+Name (dynamic, 24px)     centred at (410, 500)
+Class + level (16px)     centred at (410, 536)
+
+HP value    16px, right-aligned x=600, y=576     bar_fill_hp    (230, 614)
+MANA value  16px, right-aligned x=600, y=656     bar_fill_mana  (230, 694)
+XP value    16px, right-aligned x=600, y=736     bar_fill_xp    (230, 774)
+  Fills are 360x16. Draw with sourceRectangle = new Rectangle(0, 0, (int)(360f * cur / max), 16)
+
+DODGE value   right-aligned x=390, y=830        CRIT value    right-aligned x=590, y=830
+MISS value    right-aligned x=390, y=878        DAMAGE value  right-aligned x=590, y=878
+
+STAT POINTS value (24px)   (1012, 230)
+
+Stat rows  i = 0 STR, 1 DEX, 2 CON, 3 INT, 4 FAI      rowY = 286 + i*134
+  btn_minus_[available|hover|unavailable]   64x64   (1444, rowY + 28)
+  stat value (24px)                          centred at (1540, rowY + 62)
+  btn_plus_[available|hover|unavailable]    64x64   (1572, rowY + 28)
+  unavailable: minus when stat == its starting value; plus when stat points == 0
+
+==================== ABILITIES SCREEN ====================
+Ability list  i = 0..4                                 entryY = 218 + i*134
+  ability_entry_[normal|hover|selected|locked]  620x120   (220, entryY)
+  ability icon (64x64)                          (248, entryY + 28)   (icons/icon_lock.png on locked)
+  ability name (16px)                           (332, entryY + 36)
+  subtitle e.g. "1 MANA  NO COOLDOWN" (16px)   (332, entryY + 72)
+
+Detail box (baked into background)
+  big icon (64x64 drawn at 2x = 128x128)        (932, 270)
+  ability name (24px)                           (1100, 288)
+  subtitle e.g. "ROGUE - LVL 0 SKILL" (16px)   (1100, 336)
+  values for MANA COST..EFFECT (16px)           right-aligned x=1650, y = 448 + i*48  (i = 0..5)
+  damage at your stats (16px)                   (928, 756)
+  description, wrap at 720px wide (16px)        (928, 800)
+
+FOLDERS
+  buttons/  every clickable image in every state
+  bars/     HP / mana / XP fills
+  icons/    strike, block, focus, trap, dagger, lock (64x64)

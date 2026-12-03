@@ -13,6 +13,7 @@ public class rogue : Character
         currentMana = 0;
         level = 0;
         experience = 0;
+        statPoints = 0;
 
         //Initial Stats
         strength = 0;
@@ -38,6 +39,7 @@ public class rogue : Character
             //Start attack logic
             if (currentMana >= 1)
             {
+                ability2CoolDown--;
                 currentMana --;
 
                 double staticDamage = 4 * (1 + (dexterity * 0.05));

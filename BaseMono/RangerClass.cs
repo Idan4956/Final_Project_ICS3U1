@@ -14,6 +14,7 @@ public class ranger : Character
         classType = "ranger";
         level = 0;
         experience = 0;
+        statPoints = 0;
 
         //Initial Stats
         strength = 0;
@@ -49,7 +50,7 @@ public class ranger : Character
                 int bleedRandomizer = rng.Next(1,21);
 
                 if (bleedRandomizer == 20)
-                    target.burnStacks++;
+                    target.bleedStacks++;
 
                 if (target.currentHealth > rolledDamage)
                 {
@@ -81,7 +82,9 @@ public class ranger : Character
             //Start attack logic
             if (currentMana >= 2 && ability2CoolDown <= 0)
             {
+                ability2CoolDown--;
                 currentMana -= 2;
+
                 for(int targetIndex = 0; targetIndex < targets.Count; targetIndex++)
                 {
                     Combatant currentTarget = targets[targetIndex];

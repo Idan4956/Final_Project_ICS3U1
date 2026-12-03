@@ -12,7 +12,6 @@ FIGURE OUT HOW I WANT TO ADD EXPERIENCE TO CLERICS DURING ATTACKS
 ADD STAT POINTS GAIN PER LEVEL AND ALLOW ALLOCATION IN "INVENTORY" SCREEN
 APPLY LEVEL NEED TO USE ABILITIES
 
-ADD THE WAVES 
 
 Idea: - Get the rolledDmg and check for a miss, put it into the respective damagetype calculation, and send it to the character to calculate any misses
     - already built hit truth calculations, implementation needed for final code

@@ -13,6 +13,7 @@ public class cleric : Character
         currentMana = 0;
         level = 0;
         experience = 0;
+        statPoints = 0;
 
         //Initial Stats
         strength = 0;
@@ -38,6 +39,7 @@ public class cleric : Character
             //Start heal logic
             if (currentMana >= 1)
             {
+                ability2CoolDown--;
                 currentMana --;
 
                 double staticHeal = 4 * (1 + (faith * 0.05));

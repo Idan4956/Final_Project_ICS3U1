@@ -299,3 +299,554 @@ Content/Images/Sprites/ButtonImg.xnb:
     Images/Sprites/ButtonImg.png: 2026-11-10T00:22:02.8011537Z
   outputs:
     Content/Images/Sprites/ButtonImg.xnb: 2026-11-10T00:39:02.7859374Z
+Content/Images/Backgrounds/AbilitiesBG.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Backgrounds/AbilitiesBG.png: 2026-12-01T15:32:33.1866476Z
+  outputs:
+    Content/Images/Backgrounds/AbilitiesBG.xnb: 2026-12-01T17:15:58.0650907Z
+Content/Images/Backgrounds/StatsBG.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Backgrounds/StatsBG.png: 2026-12-01T15:32:14.7514808Z
+  outputs:
+    Content/Images/Backgrounds/StatsBG.xnb: 2026-12-01T17:15:58.4682499Z
+Content/Images/Sprites/character_screen/bars/bar_fill_hp.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/bars/bar_fill_hp.png: 2026-12-01T15:33:05.0818130Z
+  outputs:
+    Content/Images/Sprites/character_screen/bars/bar_fill_hp.xnb: 2026-12-01T17:15:58.5232640Z
+Content/Images/Sprites/character_screen/bars/bar_fill_mana.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/bars/bar_fill_mana.png: 2026-12-01T15:33:05.0968099Z
+  outputs:
+    Content/Images/Sprites/character_screen/bars/bar_fill_mana.xnb: 2026-12-01T17:15:58.5692501Z
+Content/Images/Sprites/character_screen/bars/bar_fill_xp.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/bars/bar_fill_xp.png: 2026-12-01T15:33:05.1158136Z
+  outputs:
+    Content/Images/Sprites/character_screen/bars/bar_fill_xp.xnb: 2026-12-01T17:15:58.6172562Z
+Content/Images/Sprites/character_screen/icons/icon_block.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_block.png: 2026-12-01T15:33:05.2078132Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_block.xnb: 2026-12-01T17:15:59.4075914Z
+Content/Images/Sprites/character_screen/icons/icon_dagger.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_dagger.png: 2026-12-01T15:33:05.1438215Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_dagger.xnb: 2026-12-01T17:15:59.4455969Z
+Content/Images/Sprites/character_screen/icons/icon_focus.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_focus.png: 2026-12-01T15:33:05.1578234Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_focus.xnb: 2026-12-01T17:15:59.4869521Z
+Content/Images/Sprites/character_screen/icons/icon_lock.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_lock.png: 2026-12-01T15:33:05.2246474Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_lock.xnb: 2026-12-01T17:15:59.5289502Z
+Content/Images/Sprites/character_screen/icons/icon_strike.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_strike.png: 2026-12-01T15:33:05.1908090Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_strike.xnb: 2026-12-01T17:15:59.5639499Z
+Content/Images/Sprites/character_screen/icons/icon_trap.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/icons/icon_trap.png: 2026-12-01T15:33:05.1748127Z
+  outputs:
+    Content/Images/Sprites/character_screen/icons/icon_trap.xnb: 2026-12-01T17:15:59.5969557Z
+Content/Images/Sprites/character_screen/LAYOUT.txt:
+  contentRoot: Content
+  shouldBuild: false
+  importer: 
+  processor: 
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/character_screen/LAYOUT.txt: 2026-12-01T15:33:05.0398111Z
+  outputs:
+    Content/Images/Sprites/character_screen/LAYOUT.txt: 2026-12-01T15:33:05.0398111Z
+Content/Images/Sprites/AbilitiesTabClosed.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilitiesTabClosed.png: 2026-12-01T15:33:05.2586414Z
+  outputs:
+    Content/Images/Sprites/AbilitiesTabClosed.xnb: 2026-12-02T13:52:06.4426544Z
+Content/Images/Sprites/AbilitiesTabHover.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilitiesTabHover.png: 2026-12-01T15:33:05.3252734Z
+  outputs:
+    Content/Images/Sprites/AbilitiesTabHover.xnb: 2026-12-02T13:52:06.5326382Z
+Content/Images/Sprites/AbilitiesTabOpen.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilitiesTabOpen.png: 2026-12-01T15:33:05.4222703Z
+  outputs:
+    Content/Images/Sprites/AbilitiesTabOpen.xnb: 2026-12-02T13:52:06.5686251Z
+Content/Images/Sprites/AbilityEntry.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilityEntry.png: 2026-12-01T15:33:05.2706541Z
+  outputs:
+    Content/Images/Sprites/AbilityEntry.xnb: 2026-12-02T13:52:06.6216207Z
+Content/Images/Sprites/AbilityEntryHover.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilityEntryHover.png: 2026-12-01T15:33:05.3532623Z
+  outputs:
+    Content/Images/Sprites/AbilityEntryHover.xnb: 2026-12-02T13:52:06.6786099Z
+Content/Images/Sprites/AbilityEntryLocked.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilityEntryLocked.png: 2026-12-01T15:33:05.3662579Z
+  outputs:
+    Content/Images/Sprites/AbilityEntryLocked.xnb: 2026-12-02T13:52:06.7246170Z
+Content/Images/Sprites/AbilityEntryOpen.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/AbilityEntryOpen.png: 2026-12-01T15:33:05.3782565Z
+  outputs:
+    Content/Images/Sprites/AbilityEntryOpen.xnb: 2026-12-02T13:52:06.7735916Z
+Content/Images/Sprites/MinusBtnAvailable.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/MinusBtnAvailable.png: 2026-12-01T15:33:05.2466417Z
+  outputs:
+    Content/Images/Sprites/MinusBtnAvailable.xnb: 2026-12-02T13:52:06.8225844Z
+Content/Images/Sprites/MinusBtnHover.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/MinusBtnHover.png: 2026-12-01T15:33:05.3892565Z
+  outputs:
+    Content/Images/Sprites/MinusBtnHover.xnb: 2026-12-02T13:52:06.8565796Z
+Content/Images/Sprites/MinusBtnUnavailable.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/MinusBtnUnavailable.png: 2026-12-01T15:33:05.4362535Z
+  outputs:
+    Content/Images/Sprites/MinusBtnUnavailable.xnb: 2026-12-02T13:52:06.8855719Z
+Content/Images/Sprites/PlusBtnAvailable.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/PlusBtnAvailable.png: 2026-12-01T15:33:05.4002563Z
+  outputs:
+    Content/Images/Sprites/PlusBtnAvailable.xnb: 2026-12-02T13:52:06.9195676Z
+Content/Images/Sprites/PlusBtnHover.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/PlusBtnHover.png: 2026-12-01T15:33:05.2846425Z
+  outputs:
+    Content/Images/Sprites/PlusBtnHover.xnb: 2026-12-02T13:52:06.9545583Z
+Content/Images/Sprites/PlusBtnUnavailable.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/PlusBtnUnavailable.png: 2026-12-01T15:33:05.3402591Z
+  outputs:
+    Content/Images/Sprites/PlusBtnUnavailable.xnb: 2026-12-02T13:52:06.9966691Z
+Content/Images/Sprites/StatsTabClosed.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/StatsTabClosed.png: 2026-12-01T15:33:05.2989148Z
+  outputs:
+    Content/Images/Sprites/StatsTabClosed.xnb: 2026-12-02T13:52:07.1436593Z
+Content/Images/Sprites/StatsTabHover.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/StatsTabHover.png: 2026-12-01T15:33:05.4112558Z
+  outputs:
+    Content/Images/Sprites/StatsTabHover.xnb: 2026-12-02T13:52:07.2500344Z
+Content/Images/Sprites/StatsTabOpen.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.5.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.5.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Images/Sprites/StatsTabOpen.png: 2026-12-01T15:33:05.3122544Z
+  outputs:
+    Content/Images/Sprites/StatsTabOpen.xnb: 2026-12-02T13:52:07.3170266Z

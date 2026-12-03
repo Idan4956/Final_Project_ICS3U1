@@ -11,7 +11,9 @@ public class TurnManager
     public void startTurn(Effects Effects)
     {
         if (allCombatants[currentCharacter].currentMana < allCombatants[currentCharacter].maxMana)
+        {
             allCombatants[currentCharacter].currentMana++;
+        }
         
         //Add for all status's
         if (allCombatants[currentCharacter].poisonStacks >= 1)
